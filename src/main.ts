@@ -9,6 +9,7 @@ import {
   clearSavedConnection,
   getChannelFromVersion,
   redirectToFrontend,
+  saveConnection,
 } from "./broker";
 
 // Remote ID segment lengths: 8-5-5-8 (total 26 characters)
@@ -271,8 +272,20 @@ async function connectToServer(remoteId: string): Promise<void> {
     // Small delay to show success state
     await new Promise((resolve) => setTimeout(resolve, 500));
 
-    // Redirect to appropriate frontend, forwarding any incoming URL params
     const channel = getChannelFromVersion(serverInfo.server_version);
+    // A guest join link is a visit to someone else's server, keep the saved connection
+    if (!incomingParams.has("join")) {
+      saveConnection({
+        remoteId,
+        serverName:
+          serverInfo.server_name || `MA Server ${serverInfo.server_id}`,
+        serverVersion: serverInfo.server_version,
+        channel,
+        lastConnected: Date.now(),
+      });
+    }
+
+    // Redirect to appropriate frontend, forwarding any incoming URL params
     incomingParams.set("remote_id", remoteId);
     redirectToFrontend(channel, incomingParams);
   } catch (error) {

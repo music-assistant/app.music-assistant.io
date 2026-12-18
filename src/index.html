@@ -23,6 +23,10 @@
             if (saved.channel && saved.serverVersion !== 'unknown' && saved.remoteId) {
               // Forward any current URL params (join, code, etc.) through the redirect
               var params = new URLSearchParams(window.location.search);
+              // A remote ID in the URL (e.g. a guest join link) takes priority over the saved connection
+              var cleanId = function(id) { return id.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+              var urlRemoteId = cleanId(params.get('remote_id') || '');
+              if (urlRemoteId && urlRemoteId !== cleanId(saved.remoteId)) return;
               params.set('remote_id', saved.remoteId);
               var url = '/' + saved.channel + '/?' + params.toString();
               window.location.replace(url);

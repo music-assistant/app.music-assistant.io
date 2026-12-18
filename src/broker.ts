@@ -173,7 +173,7 @@ export class RemoteConnector {
 
       // Wait for server info
       this.onStatusChange("Waiting for server response...");
-      const serverInfo = await this.waitForServerInfo(remoteId);
+      const serverInfo = await this.waitForServerInfo();
 
       return serverInfo;
     } catch (error) {
@@ -282,7 +282,7 @@ export class RemoteConnector {
     }
   }
 
-  private waitForServerInfo(remoteId: string): Promise<ServerInfo> {
+  private waitForServerInfo(): Promise<ServerInfo> {
     return new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         reject(new Error("Timeout waiting for server info"));
@@ -295,20 +295,7 @@ export class RemoteConnector {
           this.dataChannel.onmessage = (event) => {
             clearTimeout(timeout);
             try {
-              const serverInfo = JSON.parse(event.data) as ServerInfo;
-
-              // Save connection info
-              const channel = getChannelFromVersion(serverInfo.server_version);
-              saveConnection({
-                remoteId,
-                serverName:
-                  serverInfo.server_name || `MA Server ${serverInfo.server_id}`,
-                serverVersion: serverInfo.server_version,
-                channel,
-                lastConnected: Date.now(),
-              });
-
-              resolve(serverInfo);
+              resolve(JSON.parse(event.data) as ServerInfo);
             } catch (error) {
               reject(new Error("Invalid server response"));
             }
