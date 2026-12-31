@@ -8,7 +8,7 @@ export default defineConfig({
   publicDir: "../public",
   // Using custom domain app.music-assistant.io
   base: "/",
-  plugins: [checkCallbackCsp()],
+  plugins: [checkInlineScriptCsp()],
   build: {
     outDir: "../dist",
     emptyOutDir: true,
@@ -24,20 +24,23 @@ export default defineConfig({
 });
 
 /**
- * Fail the build when the CSP of the auth callback page does not allow its inline script.
+ * Fail the build when the CSP of a static sign-in page does not allow its inline script.
  */
-function checkCallbackCsp(): Plugin {
+function checkInlineScriptCsp(): Plugin {
+  const pages = ["public/auth/callback/index.html", "public/auth/passkey/index.html"];
   return {
-    name: "check-callback-csp",
+    name: "check-inline-script-csp",
     buildStart() {
-      const html = readFileSync(resolve(__dirname, "public/auth/callback/index.html"), "utf8");
-      const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
-      if (script === undefined) {
-        this.error("public/auth/callback/index.html: inline <script> not found");
-      }
-      const hash = createHash("sha256").update(script).digest("base64");
-      if (!html.includes(`script-src 'sha256-${hash}'`)) {
-        this.error(`public/auth/callback/index.html: set the CSP to script-src 'sha256-${hash}'`);
+      for (const page of pages) {
+        const html = readFileSync(resolve(__dirname, page), "utf8");
+        const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+        if (script === undefined) {
+          this.error(`${page}: inline <script> not found`);
+        }
+        const hash = createHash("sha256").update(script).digest("base64");
+        if (!html.includes(`script-src 'sha256-${hash}'`)) {
+          this.error(`${page}: set the CSP to script-src 'sha256-${hash}'`);
+        }
       }
     },
   };
