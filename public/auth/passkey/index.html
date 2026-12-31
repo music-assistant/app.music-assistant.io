@@ -5,7 +5,7 @@
     <!-- The inline script hash must match the script below; the build fails and prints the new hash when it does not. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-pFgLxyYjUoim9N7BnDku5YF2CTTLcWdBLF+ETtPi93Q='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'sha256-57f64hhu3CGLUr83uLv32SyijPYk3Nqs9YEA3ko+oho='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
@@ -133,7 +133,7 @@
 
         // GitHub Pages can't send the header that keeps a page out of frames
         if (!request || window.self !== window.top) {
-          show("Sign-in failed", "This sign-in link is not valid.");
+          show("Sign-in failed", "This sign-in link is not valid. Go back to the app and sign in again.");
           return;
         }
         if (!window.PublicKeyCredential) {
