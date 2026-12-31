@@ -5,7 +5,7 @@
     <!-- The inline script hash must match the script below; the build fails and prints the new hash when it does not. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-087EVt6O+mYY2vNhfL2G6xaZ+MEM1HxhhwhNRFKPAv0='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'sha256-apVQCsgdULOc1dvqjkvZW/v0LZhaPsidRAsL6kBn2Q4='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
@@ -211,6 +211,7 @@
           const link = document.getElementById("open-app");
           link.href = appUrl;
           link.hidden = false;
+          link.focus();
           location.replace(appUrl);
         }
 
