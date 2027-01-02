@@ -17,11 +17,14 @@
   <body>
     <main id="app">
       <div class="card login-card">
-        <div class="login-header">
-          <img src="/logo.svg" alt="" class="login-logo" />
-          <h1 id="title" class="login-title">Music Assistant</h1>
+        <div role="status">
+          <div class="login-header">
+            <img src="/logo.svg" alt="" class="login-logo" />
+            <h1 id="title" class="login-title">Music Assistant</h1>
+          </div>
+          <p id="message" class="status-text"></p>
         </div>
-        <p id="message" class="status-text" role="status"></p>
+        <p id="server" class="status-text" hidden></p>
         <button id="action" class="btn primary full-width" hidden></button>
         <noscript>
           <p class="status-text">JavaScript is required to finish the sign-in.</p>

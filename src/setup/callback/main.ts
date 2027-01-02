@@ -15,6 +15,7 @@ const FLOW_RE = /^([A-Z0-9]{26})\.([A-Za-z0-9_-]{16,64})$/i;
 
 const title = document.getElementById("title")!;
 const message = document.getElementById("message")!;
+const server = document.getElementById("server")!;
 const action = document.getElementById("action") as HTMLButtonElement;
 
 const params = new URLSearchParams(window.location.search);
@@ -38,6 +39,8 @@ if (!flow || window.top !== window.self) {
     "Only continue if you just started this sign-in in Music Assistant yourself. Otherwise someone else could get access to the account you signed in with.",
     { label: "Continue to Music Assistant", run: () => deliver(flow[1], flow[2]) }
   );
+  server.textContent = `Remote ID of the server: ${flow[1].toUpperCase()}`;
+  server.hidden = false;
 }
 
 /**
@@ -84,6 +87,7 @@ function show(
   text: string,
   button?: { label: string; run: () => void }
 ): void {
+  server.hidden = true;
   title.textContent = heading;
   message.textContent = text;
   action.hidden = !button;
