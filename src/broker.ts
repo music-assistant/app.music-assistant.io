@@ -183,6 +183,44 @@ export class RemoteConnector {
   }
 
   /**
+   * Request a page of the connected server.
+   *
+   * @param path - The path of the page, query included.
+   * @returns The HTTP status the server answers with.
+   */
+  request(path: string): Promise<number> {
+    const channel = this.dataChannel;
+    if (channel?.readyState !== "open") {
+      return Promise.reject(new Error("Not connected"));
+    }
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        reject(new Error("Timeout waiting for the page"));
+      }, 15000);
+
+      channel.onclose = () => {
+        clearTimeout(timeout);
+        reject(new Error("Server disconnected"));
+      };
+      channel.onmessage = (event) => {
+        const message = JSON.parse(event.data);
+        if (message.type !== "http-proxy-response") return;
+        clearTimeout(timeout);
+        resolve(message.status);
+      };
+      channel.send(
+        JSON.stringify({
+          type: "http-proxy-request",
+          id: "1",
+          method: "GET",
+          path,
+          headers: {},
+        })
+      );
+    });
+  }
+
+  /**
    * Disconnect and cleanup
    */
   disconnect(): void {

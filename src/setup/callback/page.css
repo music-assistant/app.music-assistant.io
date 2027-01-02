@@ -1,0 +1,12 @@
+[hidden] {
+  display: none !important;
+}
+
+.status-text {
+  text-align: center;
+  line-height: 1.5;
+}
+
+.btn {
+  margin-top: 1.5rem;
+}
