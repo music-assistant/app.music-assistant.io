@@ -11,7 +11,7 @@ import "../../style.css";
 import "./page.css";
 import { RemoteConnector } from "../../broker";
 
-const FLOW_RE = /^([A-Z0-9]{26})\.([A-Za-z0-9_-]{16,64})$/i;
+const FLOW_RE = /^([A-Z3-79]{26})\.([A-Za-z0-9_-]{16,64})$/i;
 
 const title = document.getElementById("title")!;
 const message = document.getElementById("message")!;
